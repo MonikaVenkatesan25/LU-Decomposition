@@ -8,24 +8,16 @@ To write a program to find the LU Decomposition of a matrix.
 2. Anaconda – Python 3.7 Installation / Moodle-Code Runner
 
 ## Algorithm
-1. Start the program.
-2. Configure Environment:Import the `os` module and set `os.environ["OPENBLAS_NUM_THREADS"] = "1"` to restrict OpenBLAS to a single thread and prevent multi-threading overhead.
-3. Import Libraries:
-   - Import `numpy` as `np` for creating and manipulating multidimensional matrix arrays.
-   - Import the `lu` function from the `scipy.linalg` module to perform LU matrix factorization.
-4. Read Input Matrix:
-   - Prompt the user to enter a square matrix in nested list format (e.g., `[[2, 5, 8], [5, 2, 2], [7, 5, 6]]`) using `input()`.
-   - Parse the input string into a Python list structure using `eval()`.
-   - Convert the parsed list into a 2D NumPy array and store it in variable `A` using `np.array()`.
-5. Perform LU Decomposition (`P, L, U = lu(A)`):
-   - Apply partial pivoting to reorder the rows of matrix `A` if necessary to avoid division by zero and ensure numerical stability, generating the Permutation matrix (`P`)
-   - Use Gaussian elimination to eliminate all elements below the main diagonal of the pivoted matrix to form the Upper triangular matrix (`U`).
-   - Record the row multipliers used during the elimination steps below the main diagonal (with `1`s along the main diagonal) to construct the Lower triangular matrix (`L`)
-   - Return the three decomposed matrices `P`, `L`, and `U` satisfying the relation $A = P \cdot L \cdot U$.
-6. Display Results:
-   - Print the lower triangular matrix `L` to the console using `print(L)`.
-   - Print the upper triangular matrix `U` to the console using `print(U)`.
-7. Stop the program.
+1. Start the algorithm.
+2. Import `os` and set `os.environ["OPENBLAS_NUM_THREADS"] = "1"` to limit BLAS threads.
+3. Import `numpy` as `np`, and import `lu_factor` and `lu_solve` from `scipy.linalg`.
+4. Read matrix `A` and right-hand side `B` using `input()`, evaluate them, and convert them to NumPy arrays.
+5. Factorize matrix `A` using `lu_factor(A)` to obtain `lu` and pivot indices `piv`.
+6. Solve the linear system using `lu_solve((lu, piv), B)` to find `X` and print `X`.
+7. Import `lu` from `scipy.linalg` to compute the `L` and `U` matrices.
+8. Read matrix `A` using `input()`, evaluate it, and convert it to a NumPy array.
+9. Decompose `A` using `lu(A)` to get `P`, `L`, and `U`.
+10. Print `L` and `U`, then stop the algorithm.
 
 ## Program:
 (i) To find the L and U matrix
